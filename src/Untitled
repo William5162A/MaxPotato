@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-background: #121212;
+  --color-primary: #f97316;
+  --color-accent: #a7f3d0;
+  
+  /* Typography Colors */
+  --color-text-main: #ffffff;
+  --color-text-muted: #9ca3af;
+  
+  /* Font Families */
+  /* تأكد من إضافة Montserrat Black عبر Google Fonts في ملف index.html */
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+  --font-serif: 'Poppins', serif;
+}
+
+/* Base Resets & GSAP Preparation */
+html, body {
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* CRITICAL: Prevents horizontal scrolling when GSAP animates elements off-screen */
+  overflow-x: hidden; 
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom utility for the text highlight */
+@utility text-glow {
+  text-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+}
