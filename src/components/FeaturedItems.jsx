@@ -7,6 +7,7 @@ import CardSkeleton from './CardSkeleton';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import FoodCard from './FoodCard'; // تأكد من صحة مسار الاستيراد
 
 // التعديل الهندسي الإلزامي: تسجيل الإضافة قبل استخدامها
 gsap.registerPlugin(ScrollTrigger);
@@ -60,7 +61,8 @@ export default function FeaturedItems() {
   useGSAP(() => {
     if (isLoading || !containerRef.current) return; 
 
-    const cards = gsap.utils.toArray(".featured-card", containerRef.current);
+    // التعديل الهندسي: استهداف الحاوية الأب بدلاً من مكون البطاقة نفسه
+const cards = gsap.utils.toArray(".gsap-card-wrapper", containerRef.current);
     
     if (cards.length === 0) return;
 
@@ -107,31 +109,15 @@ export default function FeaturedItems() {
             [...Array(4)].map((_, i) => (
               <CardSkeleton key={i} />
             ))
-          ) : (
+          ) : ( 
             popularItems.map((item) => (
-              <div 
-                key={item._id} 
-                // التعديل الهندسي: إزالة كلاس invisible ليكون متوافقاً مع سلوك GSAP
-                className="featured-card bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col h-full hover:bg-white/10 transition-colors shadow-lg"
-                dir="rtl"
-              >
-                <div className="w-full h-28 flex items-center justify-center mb-3">
-                  <img src={getImageUrl(item.image)} alt={item.name} className="max-h-full max-w-full object-contain drop-shadow-lg" loading="lazy" />
-                </div>
-                
-                <h3 className="text-base font-bold text-text-main mb-1 line-clamp-1">{item.name}</h3>
-                <p className="text-xs text-text-muted line-clamp-2 mb-4 grow font-serif">{item.description}</p>
-                
-                <div className="flex items-center justify-between mt-auto pt-2 border-t border-white/5">
-                  <span className="text-lg font-black text-primary">{item.price} SPY</span>
-                  <button 
-                    onClick={() => handleAddToCart(item)} 
-                    className="p-2 border border-white/10 rounded-xl hover:bg-primary hover:border-primary transition-colors cursor-pointer text-primary hover:text-background"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                  </button>
-                </div>
+             
+            // {/* داخل دالة العرض (Map) في قسم الأطباق المميزة */}
+              
+              <div key={item._id} className="gsap-card-wrapper invisible">
+                <FoodCard item={item} />
               </div>
+              
             ))
           )}
         </div>

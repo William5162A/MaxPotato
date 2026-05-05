@@ -91,13 +91,18 @@ export default function Hero() {
     setTimeout(() => navigate('/menu'), 800);
   };
 
-  // التعديل الهندسي: هندسة مصفوفة الإحداثيات لتكون متجاوبة (Responsive)
-  // في الموبايل: الأسعار تظهر أسفل/أعلى الطبق لمنع تجاوز الشاشة. في الديسكتوب: تعود للجانب.
   const orbitPositions = [
-    { container: "top-4 left-0 md:top-10 md:left-10 xl:left-40", price: "-bottom-6 left-1/2 -translate-x-1/2 md:bottom-auto md:top-12 md:-right-12 md:left-auto md:translate-x-0" },
-    { container: "top-4 right-0 md:top-10 md:right-10 xl:right-40", price: "-bottom-6 left-1/2 -translate-x-1/2 md:bottom-auto md:top-14 md:-left-12 md:left-auto md:translate-x-0" },
-    { container: "bottom-12 left-0 md:bottom-10 md:left-10 xl:left-40", price: "-top-6 left-1/2 -translate-x-1/2 md:top-auto md:bottom-8 md:-right-10 md:left-auto md:translate-x-0" },
-    { container: "bottom-12 right-0 md:bottom-10 md:right-10 xl:right-40", price: "-top-6 left-1/2 -translate-x-1/2 md:top-auto md:bottom-10 md:-left-10 md:left-auto md:translate-x-0" }
+    { container: "top-4 left-0 md:top-10 md:left-10 xl:left-40", 
+      price: "-bottom-6 left-1/2 -translate-x-1/2 md:bottom-auto md:top-12 md:-right-12 md:left-auto md:translate-x-0" },
+
+    { container: "top-4 right-0 md:top-10 md:right-10 xl:right-40", 
+      price: "-bottom-6 left-1/2 -translate-x-1/2 md:top-10 md:top-10 md:-left-12 md:left-auto md:translate-x-0" },
+
+    { container: "bottom-12 left-0 md:bottom-10 md:left-10 xl:left-40", 
+      price: "-top-6 left-1/2 -translate-x-1/2 md:top-auto md:bottom-8 md:-right-10 md:left-auto md:translate-x-0" },
+
+    { container: "bottom-12 right-0 md:bottom-10 md:right-10 xl:right-40", 
+      price: "-top-6 left-1/2 -translate-x-1/2 md:top-auto md:bottom-10 md:-left-10 md:left-auto md:translate-x-0" }
   ];
 
   if (isLoading) {
@@ -115,6 +120,30 @@ export default function Hero() {
   if (!heroData) return null;
 
   const wordsToRotate = heroData.rotatingWords?.length > 0 ? heroData.rotatingWords : ['burger'];
+
+  // التعديل الهندسي الإلزامي: دالة لرسم الحلقات بخطوط بيضاء نقية وبسماكات متدرجة
+  const renderTrue3DRings = (isFront) => {
+    // تعديل شفافية الخطوط بناءً على موقعها (النصف الأمامي ساطع 100%، النصف الخلفي خافت 20%) لتعزيز واقعية الـ 3D
+    const opacityClass = isFront ? "opacity-100" : "opacity-100";
+    
+    return (
+      <div 
+        // التعديل 1: تغيير top-1/2 إلى top-[45%] لرفع مركز المدارات للأعلى قليلاً
+        className={`absolute top-[55%] left-1/2 w-full max-w-[1000px] aspect-square flex items-center justify-center pointer-events-none ${opacityClass} `}
+        // التعديل 2: تخفيض زاوية rotateX إلى 60deg (كلما صغر الرقم، نزل الجزء الأمامي أكثر للأسفل وارتفع الخلفي للأعلى)
+        style={{ transform: 'translate(-50%, -50%) rotateX(60deg)' }}
+      >
+        {/* الحلقة الخارجية (الأبعد): أرفع سماكة - يمكنك تعديل العرض عبر تغيير [1px] */}
+        <div className="absolute w-[95%] aspect-square rounded-full border-[4px] border-primary"></div>
+        
+        {/* الحلقة الوسطى: سماكة متوسطة - يمكنك تعديل العرض عبر تغيير [1.5px] */}
+        <div className="absolute w-[75%] aspect-square rounded-full border-[5px] border-primary"></div>
+        
+        {/* الحلقة الداخلية (الأقرب للبطاطية): أكبر سماكة - يمكنك تعديل العرض عبر تغيير [2px] */}
+        <div className="absolute w-[50%] aspect-square rounded-full border-[6px] border-primary"></div>
+      </div>
+    );
+  };
 
   return (
     <div ref={containerRef} className="w-full pt-28 flex flex-col items-center justify-start relative overflow-hidden px-4 md:px-8">
@@ -141,7 +170,7 @@ export default function Hero() {
         </p>
       </div>
 
-      <div ref={buttonRef} className="z-40 mt-6 md:mt-8">
+      <div ref={buttonRef} className="z-30 mt-6 md:mt-8">
         <button 
           onClick={handleMenuClick}
           className="bg-primary text-background px-8 py-3 rounded-lg font-black text-lg md:text-xl uppercase tracking-widest hover:bg-orange-500 transition-colors shadow-[0_0_25px_rgba(255,102,0,0.5)] border-2 border-orange-400 cursor-pointer"
@@ -150,46 +179,45 @@ export default function Hero() {
         </button>
       </div>
 
-      <div ref={dioramaRef} className="relative w-full max-w-[1400px] h-[450px] md:h-[650px] flex items-center justify-center -mt-10 md:-mt-16 z-20">
+      <div ref={dioramaRef} className="relative w-full max-w-[1400px] h-[450px] md:h-[650px] flex items-center justify-center -mt-10 md:-mt-16 z-20 perspective-[1000px]">
         
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-          <div className="absolute w-[95%] md:w-[85%] h-[55%] md:h-[60%] border border-white/10 rounded-[50%]"></div>
-          <div className="absolute w-[75%] md:w-[65%] h-[40%] md:h-[45%] border border-accent/40 rounded-[50%] shadow-[0_0_20px_rgba(167,243,208,0.15)]"></div>
-          <div className="absolute w-[50%] md:w-[40%] h-[25%] md:h-[30%] border border-white/5 rounded-[50%]"></div>
+        {/* الطبقة 0: النصف الخلفي من الحلقات */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none [clip-path:inset(0_0_50%_0)]">
+          {renderTrue3DRings(false)}
         </div>
 
+        {/* الطبقة 10: البطاطية (المركز) */}
         <div className="z-10 relative w-64 h-64 md:w-[450px] md:h-[450px]">
           <img 
             src={heroData.image ? urlFor(heroData.image).width(800).format('webp').url() : "/assets/mascot.webp"} 
             alt="Mascot" 
             loading="eager"
-            className="w-full h-full object-contain drop-shadow-[0_40px_40px_rgba(0,0,0,0.8)]"
+            className="w-full h-full object-contain drop-shadow-[0_40px_40px_rgba(0,0,0,0.8)] relative z-10"
           />
         </div>
 
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 [clip-path:inset(50%_0_0_0)]">
-          <div className="absolute w-[95%] md:w-[85%] h-[55%] md:h-[60%] border border-white/10 rounded-[50%]"></div>
-          <div className="absolute w-[75%] md:w-[65%] h-[40%] md:h-[45%] border border-accent/40 rounded-[50%] shadow-[0_0_20px_rgba(167,243,208,0.15)]"></div>
-          <div className="absolute w-[50%] md:w-[40%] h-[25%] md:h-[30%] border border-white/5 rounded-[50%]"></div>
+        {/* الطبقة 20: النصف الأمامي من الحلقات */}
+        <div className="absolute inset-0 z-20 overflow-hidden pointer-events-none [clip-path:inset(50%_0_0_0)]">
+          {renderTrue3DRings(true)}
         </div>
-                                                                                                        
-        {/* التعديل الهندسي: إزالة hidden، وجعل أحجام الحاويات والخطوط متجاوبة تتصاغر في الموبايل */}
+
+        {/* الطبقة 30: الأطباق الطائرة */}
         {heroData.dioramaItems && heroData.dioramaItems.map((item, index) => {
           const pos = orbitPositions[index];
           if (!pos || !item) return null;
           
           return (
-              <div 
-                key={item._id}
-                ref={el => { if (el) itemsRef.current[index] = el; }}
-                className={`absolute ${pos.container} w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 xl:w-72 xl:h-72 z-30`}
-              >
+            <div 
+              key={item._id}
+              ref={el => { if (el) itemsRef.current[index] = el; }}
+              className={`absolute ${pos.container} w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 xl:w-72 xl:h-72 z-30`}
+            >
               <img 
                 src={urlFor(item.image).width(300).format('webp').url()} 
                 alt={item.name} 
                 className="w-full h-full object-contain drop-shadow-[0_25px_25px_rgba(0,0,0,0.7)]"
               />
-              <span className={`absolute ${pos.price} text-primary font-black text-sm sm:text-base md:text-xl xl:text-3xl drop-shadow-md whitespace-nowrap`}>
+              <span className={`absolute ${pos.price} text-white font-black text-sm sm:text-base md:text-xl xl:text-3xl drop-shadow-md whitespace-nowrap`}>
                 {item.price} SPY
               </span>
             </div>

@@ -5,17 +5,15 @@ export default function Footer() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // التعديل الهندسي: دالة التوجيه الذكية للحفاظ على الأنيميشن والـ SPA
   const handleNavigation = (e, path) => {
     e.preventDefault();
     if (location.pathname === path) {
-      // إذا كنا في نفس الصفحة، نقوم بالصعود للأعلى بنعومة بدلاً من إعادة التحميل
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     window.dispatchEvent(new CustomEvent('triggerPageExit'));
     setTimeout(() => {
-      window.scrollTo(0, 0); // تصفير التمرير للصفحة الجديدة
+      window.scrollTo(0, 0); 
       navigate(path);
     }, 800);
   };
@@ -25,10 +23,12 @@ export default function Footer() {
       
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-primary/5 blur-[100px] -z-10 rounded-t-full"></div>
 
-      <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center md:items-end justify-between gap-12 relative z-10">
+      {/* التعديل الهندسي: ترقية نقطة الانكسار إلى lg لحماية التخطيط في الشاشات المنقسمة والتابلت */}
+      <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center lg:items-end justify-between gap-12 lg:gap-8 relative z-10">
         
-        <div className="w-full md:w-1/3 flex justify-center md:justify-start relative">
-            <div className="relative w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 -mb-8 md:-mb-12">
+        <div className="w-full lg:w-1/3 flex justify-center lg:justify-start relative">
+            {/* التعديل الهندسي الإلزامي: استخدام -mt (أعلى) بدلاً من -mb (أسفل) لبروز الشخصية دون تدمير النصوص */}
+            <div className="relative w-56 h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 -mt-16 lg:-mt-24 mb-4 lg:mb-0">
                 <img 
                     src="/assets/logoFooter.webp" 
                     alt="Relaxing Max Potato" 
@@ -37,7 +37,7 @@ export default function Footer() {
             </div>
         </div>
 
-        <div className="w-full md:w-2/3 flex flex-col sm:flex-row items-center sm:items-start justify-end gap-10 md:gap-16 lg:gap-24 text-center sm:text-left">
+        <div className="w-full lg:w-2/3 flex flex-col sm:flex-row items-center sm:items-start justify-center lg:justify-end gap-10 md:gap-16 lg:gap-24 text-center sm:text-left">
             
           <div className="flex flex-col items-center text-center space-y-4">
             <h3 className="text-2xl md:text-3xl font-black text-text-main uppercase tracking-widest">
@@ -63,7 +63,6 @@ export default function Footer() {
 
             <div className="flex flex-col items-center sm:items-start space-y-3">
                 <h4 className="text-text-main font-bold uppercase tracking-wider mb-2">Explore</h4>
-                {/* التعديل الهندسي: استخدام أزرار مع دالة التوجيه بدلاً من الروابط القاسية */}
                 <button onClick={(e) => handleNavigation(e, '/menu')} className="text-text-muted hover:text-primary transition-colors text-sm font-bold tracking-wide uppercase cursor-pointer">Menu</button>
                 <button onClick={(e) => handleNavigation(e, '/')} className="text-text-muted hover:text-primary transition-colors text-sm font-bold tracking-wide uppercase cursor-pointer">Home</button>
                 <button onClick={(e) => handleNavigation(e, '/feedback')} className="text-text-muted hover:text-primary transition-colors text-sm font-bold tracking-wide uppercase cursor-pointer">Feedback</button>
@@ -92,5 +91,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-// done

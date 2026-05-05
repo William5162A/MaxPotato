@@ -17,16 +17,16 @@ export default function FoodCard({ item }) {
     : '/assets/logo.webp'; 
 
   return (
-    <div className="featured-card bg-white/4 border border-white/5 p-6 rounded-2xl shadow-xl flex flex-col items-center group transition-all duration-300 hover:border-primary/20 hover:scale-[1.03] hover:shadow-2xl relative">
+    <div className="featured-card bg-white/4 border border-white/5 p-6 rounded-2xl shadow-xl flex flex-col items-center group transition-all duration-300 hover:border-primary/20 hover:scale-[1.06] group-hover:shadow-2xl relative">
       
       <div className="w-full h-40 md:h-48 mb-6 overflow-hidden flex items-center justify-center relative">
         <img 
           src={imgUrl} 
           alt={item.name || "Food Item"} 
-          className="w-full h-full object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)] group-hover:scale-120 transition-transform duration-500"
           loading="lazy" 
         />
-      </div>
+      </div> 
       
       <h3 className="text-xl font-bold text-text-main uppercase mb-2 text-center">
         {item.name}
